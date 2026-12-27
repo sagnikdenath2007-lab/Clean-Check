@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean-Check | Team Celexia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Clean-Check</h1>
+    <p>Public Toilet Hygiene, Accessibility & Maintenance System</p>
+</header>
+
+<nav>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('inspection')">Inspection</button>
+    <button onclick="showPage('report')">Report Complaint</button>
+    <button onclick="showPage('supervisor')">Person in Charge</button>
+    <button onclick="showPage('history')">Maintenance History</button>
+</nav>
+
+<main>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+
+        <h2>Welcome to Clean-Check</h2>
+
+        <p>
+            A public toilet monitoring system designed to improve
+            cleanliness, accessibility, safety and maintenance.
+        </p>
+
+        <img
+            src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1200"
+            alt="Clean modern washroom"
+            class="page-image">
+
+        <h2>Our Objectives</h2>
+
+        <ul>
+            <li>Monitor cleanliness and sanitation.</li>
+            <li>Ensure water and essential amenities are available.</li>
+            <li>Improve facilities for pregnant women and parents with babies.</li>
+            <li>Promote accessible toilets for persons with disabilities.</li>
+            <li>Improve wheelchair access through ramps and wider entrances.</li>
+            <li>Connect complaints with the responsible person.</li>
+        </ul>
+
+        <h2>Maintenance Overview</h2>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3 id="inspectionCount">0</h3>
+                <p>Inspections</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="pendingCount">0</h3>
+                <p>Pending Complaints</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="resolvedCount">0</h3>
+                <p>Resolved Complaints</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- INSPECTION -->
+    <section id="inspection" class="page hidden">
+
+        <h2>Toilet Inspection Checklist</h2>
+
+        <p>
+            Staff can record the current condition of the public toilet.
+        </p>
+
+        <form id="inspectionForm">
+
+            <label for="cleanliness">Cleanliness</label>
+            <select id="cleanliness" required>
+                <option value="">Select</option>
+                <option>Good</option>
+                <option>Needs Attention</option>
+            </select>
+
+            <label for="water">Water Availability</label>
+            <select id="water" required>
+                <option value="">Select</option>
+                <option>Available</option>
+                <option>Not Available</option>
+            </select>
+
+            <label for="flush">Flush Operation</label>
+            <select id="flush" required>
+                <option value="">Select</option>
+                <option>Working</option>
+                <option>Not Working</option>
+            </select>
+
+            <label for="lighting">Lighting</label>
+            <select id="lighting" required>
+                <option value="">Select</option>
+                <option>Good</option>
+                <option>Poor</option>
+            </select>
+
+            <label for="soap">Soap and Handwashing Supplies</label>
+            <select id="soap" required>
+                <option value="">Select</option>
+                <option>Available</option>
+                <option>Not Available</option>
+            </select>
+
+            <label for="babyStation">Baby Changing Station</label>
+            <select id="babyStation" required>
+                <option value="">Select</option>
+                <option>Available</option>
+                <option>Not Available</option>
+            </select>
+
+            <label for="accessibleToilet">Accessible Toilet Cubicle</label>
+            <select id="accessibleToilet" required>
+                <option value="">Select</option>
+                <option>Available</option>
+                <option>Not Available</option>
+            </select>
+
+            <label for="ramp">Wheelchair Ramp</label>
+            <select id="ramp" required>
+                <option value="">Select</option>
+                <option>Available</option>
+                <option>Not Available</option>
+            </select>
+
+            <label for="grabBars">Grab Bars / Handrails</label>
+            <select id="grabBars" required>
+                <option value="">Select</option>
+                <option>Available</option>
+                <option>Not Available</option>
+            </select>
+
+            <button type="submit">Submit Inspection</button>
+
+        </form>
+
+        <p id="inspectionMessage" class="message"></p>
+
+    </section>
+
+
+    <!-- COMPLAINT FORM -->
+    <section id="report" class="page hidden">
+
+        <h2>Report a Complaint</h2>
+
+        <p>
+            Report a maintenance or accessibility problem.
+            Your feedback can help improve public toilet facilities.
+        </p>
+
+        <form id="faultForm">
+
+            <h3 class="form-heading">A. Complaint Details</h3>
+
+            <label for="faultCategory">Complaint Category</label>
+            <select id="faultCategory" required>
+                <option value="">Select category</option>
+                <option>Cleanliness</option>
+                <option>Water Supply</option>
+                <option>Flush</option>
+                <option>Lighting</option>
+                <option>Baby Care Facilities</option>
+                <option>Disability Accessibility</option>
+                <option>Wheelchair Accessibility</option>
+                <option>Toilet Infrastructure</option>
+                <option>Staff Behaviour</option>
+                <option>Other</option>
+            </select>
+
+            <label for="faultLocation">Public Toilet Name / Address</label>
+            <input
+                type="text"
+                id="faultLocation"
+                placeholder="Enter toilet name or address"
+                required>
+
+            <label>GPS Location</label>
+
+            <button type="button" id="locateButton"
+                onclick="getToiletLocation()">
+                Locate Toilet Using GPS
+            </button>
+
+            <p id="locationMessage" class="message">
+                Location has not been captured.
+            </p>
+
+            <a id="googleMapsLink"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="map-link hidden">
+                View Location on Google Maps
+            </a>
+
+            <input type="hidden" id="latitude">
+            <input type="hidden" id="longitude">
+
+            <label for="faultDescription">Describe the Complaint</label>
+            <textarea
+                id="faultDescription"
+                placeholder="Describe the problem..."
+                required></textarea>
+
+
+            <h3 class="form-heading">B. User Information</h3>
+
+            <p class="privacy-note">
+                The following information is optional. It helps us
+                understand different user requirements. Do not share
+                information you are uncomfortable providing.
+            </p>
+
+            <label for="ageRange">Age Range</label>
+            <select id="ageRange">
+                <option value="">Prefer not to say</option>
+                <option>Below 18</option>
+                <option>18–25</option>
+                <option>26–40</option>
+                <option>41–60</option>
+                <option>Above 60</option>
+            </select>
+
+            <label for="gender">Gender</label>
+            <select id="gender">
+                <option value="">Prefer not to say</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label for="pregnancy">Pregnancy Status</label>
+            <select id="pregnancy">
+                <option value="">Prefer not to say</option>
+                <option>Yes</option>
+                <option>No</option>
+            </select>
+
+            <label for="toiletType">Preferred Toilet Type</label>
+            <select id="toiletType">
+                <option value="">No preference / Prefer not to say</option>
+                <option>Indian-style (Squat)</option>
+                <option>Western-style (Seated)</option>
+            </select>
+
+
+            <h3 class="form-heading">C. Baby Care Requirements</h3>
+
+            <p class="privacy-note">
+                Select the facilities that you need or that are missing
+                from the public toilet.
+            </p>
+
+            <div class="check-group">
+
+                <label class="check-label">
+                    <input type="checkbox" name="babyNeeds"
+                        value="Baby changing station">
+                    Baby changing station
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="babyNeeds"
+                        value="Diaper disposal bin">
+                    Diaper disposal bin
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="babyNeeds"
+                        value="Safe baby seat">
+                    Safe baby seat
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="babyNeeds"
+                        value="Feeding and nursing space">
+                    Feeding / nursing space
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="babyNeeds"
+                        value="Clean water and handwashing">
+                    Clean water and handwashing
+                </label>
+
+            </div>
+
+
+            <h3 class="form-heading">D. Disability and Accessibility Requirements</h3>
+
+            <p class="privacy-note">
+                Select any accessibility facilities that are required
+                or currently unavailable.
+            </p>
+
+            <div class="check-group">
+
+                <label class="check-label">
+                    <input type="checkbox" name="accessNeeds"
+                        value="Accessible toilet cubicle">
+                    Accessible toilet cubicle
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="accessNeeds"
+                        value="Wheelchair ramp">
+                    Wheelchair ramp
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="accessNeeds"
+                        value="Wider entrance and door">
+                    Wider entrance and door
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="accessNeeds"
+                        value="Grab bars and handrails">
+                    Grab bars and handrails
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="accessNeeds"
+                        value="Wheelchair turning space">
+                    Wheelchair turning space
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="accessNeeds"
+                        value="Non-slip flooring">
+                    Non-slip flooring
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="accessNeeds"
+                        value="Accessible washbasin">
+                    Accessible washbasin
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="accessNeeds"
+                        value="Emergency assistance">
+                    Emergency assistance
+                </label>
+
+                <label class="check-label">
+                    <input type="checkbox" name="accessNeeds"
+                        value="Clear accessibility signage">
+                    Clear accessibility signage
+                </label>
+
+            </div>
+
+
+            <h3 class="form-heading">E. Consent and Privacy</h3>
+
+            <label class="check-label consent-label">
+                <input type="checkbox" id="privacyConsent">
+                I voluntarily agree to share the optional user
+                information and facility requirements above
+                with the authorised person responsible for this complaint.
+            </label>
+
+            <p class="privacy-note">
+                Without consent, optional personal information will not
+                be stored or included in the complaint message.
+                Do not enter names or unnecessary medical details.
+            </p>
+
+            <button type="submit">Register Complaint</button>
+
+        </form>
+
+        <p id="faultMessage" class="message"></p>
+
+        <div id="submittedComplaint" class="record-card hidden">
+            <h3>Complaint Registered Successfully</h3>
+            <p>
+                Your complaint has been saved in this browser.
+                You can now prepare a message for the person in charge.
+            </p>
+
+            <button id="sendLatestComplaint">
+                Send Complaint to Person in Charge
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- PERSON IN CHARGE -->
+    <section id="supervisor" class="page hidden">
+
+        <h2>Contact the Person in Charge</h2>
+
+        <p>
+            We want every complaint to reach the responsible
+            maintenance person. Contact them directly below.
+        </p>
+
+        <div class="contact-card">
+
+            <div class="contact-icon">👤</div>
+
+            <h3 id="supervisorName">Public Toilet Supervisor</h3>
+
+            <p>Responsible for public toilet maintenance and complaints</p>
+
+            <p>
+                <strong>Phone:</strong>
+                <span id="supervisorPhone">Not configured</span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span id="supervisorEmail">Not configured</span>
+            </p>
+
+            <div class="contact-actions">
+
+                <a id="callSupervisor"
+                   class="contact-button hidden">Call</a>
+
+                <a id="whatsappSupervisor"
+                   class="contact-button whatsapp hidden"
+                   target="_blank"
+                   rel="noopener noreferrer">WhatsApp</a>
+
+                <a id="emailSupervisor"
+                   class="contact-button hidden">Email</a>
+
+            </div>
+
+        </div>
+
+        <h2>Submitted Complaints</h2>
+
+        <div id="supervisorList"></div>
+
+    </section>
+
+
+    <!-- HISTORY -->
+    <section id="history" class="page hidden">
+
+        <h2>Maintenance and Resolution History</h2>
+
+        <p>
+            Review complaint progress and recorded repair actions.
+        </p>
+
+        <div id="historyList"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Clean-Check | Team Celexia</p>
+    <p>Public Toilet Hygiene, Accessibility & Maintenance System</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
